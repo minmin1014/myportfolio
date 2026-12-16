@@ -22,3 +22,17 @@ to be told each time.
   reconfiguring credentials.
 - End every commit message with:
   `Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>`
+
+# 変更後の検証(結果を自分で確認してから完了とする)
+
+- 型・構文: `npm run lint`、構造やルーティングに触れたら `npm run build`。テストランナーは未導入。
+- 見た目を変えたときは、実際に表示して画像で確認する(`./deploy.sh` 後、本番 `localhost:3003` に対して):
+
+```bash
+chromium --headless=new --no-sandbox --disable-gpu --virtual-time-budget=8000 \
+  --screenshot=/home/takumi/shot.png --window-size=1280,800 http://localhost:3003/ja
+```
+
+- 出力先は **ホーム直下の非隠しディレクトリ**(`/home/takumi/...`)にする。chromium は snap 版で `/tmp` や `~/.xxx` に書くと「書けた」と表示されるのに実ファイルが残らない。
+- ヒーローはフェードインのアニメーションがあり、`--virtual-time-budget` が短いと途中の状態で撮れる(6000msで半透明だった)。確認後は画像を削除する。
+- スマホ幅は `--window-size=390,844`。英語版は `/en`。
